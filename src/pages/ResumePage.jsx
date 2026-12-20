@@ -17,7 +17,7 @@ const ResumePage = () => {
               Motion Graphics Designer & Video Editor
             </p>
             <a 
-              href="/cv/Barakat_Olorunlogbon_Resume.pdf" 
+              href="/cv/Barakat_Olorunlogbon_CV_2.pdf" 
               download
               className="inline-flex items-center gap-2 px-6 xs:px-8 py-3 xs:py-4 bg-primary rounded-xl text-white text-sm xs:text-base font-medium hover:bg-primary/90 transition-all duration-300 hover:scale-105"
             >
@@ -116,7 +116,7 @@ const ResumePage = () => {
             <div className="text-center pt-6 xs:pt-8 border-t border-white/10">
               <p className="text-xs xs:text-sm text-gray-400 mb-4">Want the full PDF version?</p>
               <a 
-                href="/cv/Barakat_Olorunlogbon_Resume.pdf" 
+                href="/cv/Barakat_Olorunlogbon_CV_2.pdf" 
                 download
                 className="inline-flex items-center gap-2 px-6 py-3 bg-dark-700 hover:bg-dark-600 rounded-lg text-white text-sm font-medium transition-all duration-300"
               >
