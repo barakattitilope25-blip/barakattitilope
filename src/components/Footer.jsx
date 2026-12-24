@@ -45,7 +45,7 @@ const Footer = () => {
               backgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               color: '#3b82f6',
-              opacity: 'calc(0.2 + var(--scroll-progress, 0) * 0.8)',
+              opacity: 'calc(0.35 + var(--scroll-progress, 0) * 0.65)',
               transform: 'translateY(calc((1 - var(--scroll-progress, 0)) * 80px)) scale(calc(0.9 + var(--scroll-progress, 0) * 0.1))',
               transition: 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
             }}
@@ -87,7 +87,7 @@ const Footer = () => {
           
           {/* Copyright - Second on mobile, centered */}
           <div className="text-[10px] xs:text-xs md:text-sm text-gray-500 order-2 md:order-1 text-center md:text-left">
-            <p>© {currentYear} Barakat Titilope. Motion Graphics Designer.</p>
+            <p>© {currentYear} Barakat Titilope. Creative Designer • Motion Graphics.</p>
           </div>
         </div>
       </div>

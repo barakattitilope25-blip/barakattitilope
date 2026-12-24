@@ -24,7 +24,7 @@ const WorkGallery = () => {
 
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 xs:gap-4 md:gap-6 mb-5 xs:mb-6 md:mb-10">
             <p className="text-xs xs:text-sm md:text-lg text-gray-400 leading-relaxed max-w-xl">
-              With a passion for visual storytelling that communicate clearly and capture attention. I have experience in motion graphics and I enjoy turning ideas into visually appealing content that connects with audiences. I'm always eager to learn, improve my skills, and bring fresh ideas to every project.
+              I make motion graphics and explainer videos for brands and campaigns, from storyboard to final export. I turn ideas into clear, eye-catching visuals that connect with the right audience.
             </p>
             
             <a
@@ -57,12 +57,18 @@ const WorkGallery = () => {
                   <button
                     key={project.id}
                     onClick={() => setSelectedProject(project)}
-                    className="group relative aspect-video bg-dark-800 rounded-lg overflow-hidden hover:ring-2 hover:ring-primary transition-all duration-300"
+                    className="group relative aspect-video bg-dark-800 rounded-lg overflow-hidden hover:ring-2 hover:ring-primary transition-all duration-300 border border-white/5"
                   >
-                    {/* Video Thumbnail Preview - Show first frame */}
-                    {project.videoType === 'local' ? (
+                    {/* Video/Poster Thumbnail Preview */}
+                    {project.poster ? (
+                      <img
+                        src={project.poster}
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : project.videoType === 'local' ? (
                       <video
-                        src={project.videoUrl}
+                        src={`${project.videoUrl}#t=1.5`}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         muted
                         playsInline
@@ -76,10 +82,12 @@ const WorkGallery = () => {
                       </div>
                     )}
 
-                    {/* Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    {/* Hover Overlay with Project Info */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <div className="absolute bottom-0 left-0 right-0 p-2 xs:p-3">
-                        <p className="text-white text-[10px] xs:text-xs font-medium line-clamp-2">{project.title}</p>
+                        <p className="text-white text-[11px] xs:text-xs font-semibold line-clamp-1 mb-0.5">{project.title}</p>
+                        <p className="text-gray-300 text-[9px] xs:text-[10px] line-clamp-1 mb-0.5">{project.client}</p>
+                        <p className="text-gray-400 text-[9px] xs:text-[10px] line-clamp-1">{project.role}</p>
                       </div>
                     </div>
 
@@ -118,10 +126,15 @@ const WorkGallery = () => {
             <div className="flex justify-between items-start p-4 xs:p-6 md:p-8 border-b border-dark-700">
               <div className="flex-1 pr-3 xs:pr-4">
                 <h3 className="text-xl xs:text-2xl md:text-3xl font-bold text-white mb-1.5 xs:mb-2">{selectedProject.title}</h3>
-                <div className="flex flex-wrap items-center gap-2 xs:gap-3 text-xs xs:text-sm">
+                <div className="flex flex-wrap items-center gap-2 xs:gap-3 text-xs xs:text-sm mb-1">
                   <span className="text-gray-400">{selectedProject.category}</span>
                   <span className="text-gray-600">·</span>
                   <span className="text-gray-400">{selectedProject.year}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 xs:gap-3 text-xs xs:text-sm">
+                  <span className="text-primary">{selectedProject.client}</span>
+                  <span className="text-gray-600">·</span>
+                  <span className="text-gray-400">{selectedProject.role}</span>
                 </div>
               </div>
               <button

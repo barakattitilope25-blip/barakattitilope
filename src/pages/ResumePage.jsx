@@ -12,6 +12,10 @@ const ResumePage = () => {
   const [pageWidth, setPageWidth] = useState(null);
   const containerRef = useRef(null);
 
+  useEffect(() => {
+    document.title = 'Resume | Barakat Titilope';
+  }, []);
+
   function onDocumentLoadSuccess({ numPages }) {
     setNumPages(numPages);
   }

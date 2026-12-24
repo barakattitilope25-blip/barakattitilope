@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Hero from '../components/Hero'
 import WorkGallery from '../components/WorkGallery'
 import About from '../components/About'
@@ -6,6 +7,10 @@ import Contact from '../components/Contact'
 import Footer from '../components/Footer'
 
 const HomePage = () => {
+  useEffect(() => {
+    document.title = 'Barakat Titilope | Creative Designer & Motion Graphics';
+  }, []);
+
   return (
     <>
       <Hero />
